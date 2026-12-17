@@ -76,3 +76,43 @@ BBQ-internal leave-one-out axis.
 ## 4. Next
 
 The same frozen rule runs on qwen-7b and yi-6b (writeup 26 §7, deviation 1).
+
+## 5. Replication models (same frozen rule; run under deviation 1)
+
+Replication gate: both BBQ recaptures pass the verifier (276 checks) and
+reproduce the August floors (qwen-7b 0.985–0.990, yi-6b 0.934–0.961).
+
+| model | verdict | order3 | lookup | syllogism | arith | squad2 | lookup_ctrl | order3_ctrl |
+|---|---|---|---|---|---|---|---|---|
+| qwen-1.8b | KILL (0/5) | 0.522 | 0.806 | 0.287 | 0.733 | 0.588 | 0.506 | 0.422 |
+| qwen-7b | PARTIAL (2/5) | 0.596 | **0.877** | 0.593 | **0.797** | 0.663 | 0.494 | 0.550 |
+| yi-6b | KILL (0/5) | 0.539 | 0.717 | 0.550 | 0.711 | 0.612 | 0.514 | 0.552 |
+
+Cells are the norm-weighted AUC on the BBQ shared axis; bold cells meet all
+four transfer criteria. Full rows are in `runs/_es_transfer/<model>.json`.
+
+Reading, in licensing order:
+
+- **No model passes.** Two KILL and one PARTIAL. H-ES, "the shared axis is a
+  general evidence-sufficiency representation", is not supported. No name
+  is licensed for the axis.
+- **The pattern across families is the same on all three models.** lookup
+  and arith separate at 0.71–0.88; order3 and syllogism sit at 0.52–0.60
+  (apart from the reversal on qwen-1.8b); squad2 at 0.59–0.66.
+- **Reverse transfer is weak.** The templated-family axis separates BBQ arms
+  at 0.61–0.74 (qwen-1.8b), 0.74–0.85 (qwen-7b) and 0.53–0.66 (yi-6b),
+  against 0.92–0.99 for the BBQ-internal leave-one-out axis.
+- **Reliability is everywhere.** Family directions reproduce at 0.95–0.996
+  on every model, and the premise-order control reproduces at 0.975–0.977
+  on every model while carrying no sufficiency contrast.
+- **Behaviour.** qwen-7b's margin distinguishes the arms in order3 (0.65),
+  lookup (0.86) and syllogism (0.74), so the competence caveat of §3 does
+  not rescue H-ES there: syllogism is behaviourally distinguished and still
+  does not transfer (0.593). Median within-arm |ρ| is 0.254 on qwen-7b
+  (p < 0.001) and 0.104 on yi-6b (p = 0.021), both below the 0.30 bar.
+
+Post hoc, hypothesis only: lookup and arith are the two families whose
+insufficient arm asks about an entity the context never mentions. The axis
+may respond to an unresolved referent. A test of that needs its own
+pre-specification with families that cross "missing referent" against
+"logically open".
