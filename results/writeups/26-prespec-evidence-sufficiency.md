@@ -120,3 +120,12 @@ models and the intervention rung.
 ## 7. Deviations
 
 None at freeze.
+
+**Deviation 1 (2026-12-17, after the qwen-1.8b verdict).** The verdict on
+qwen-1.8b is KILL and is recorded as such in writeup 27. §4 called for the
+replication models only after PASS or PARTIAL. They are run anyway, under
+the unchanged rule, because the pre-specified behaviour analysis showed
+that qwen-1.8b's abstention margin does not distinguish the arms in three of
+the four templated families (writeup 27 §3). This decision was taken after
+seeing the first result and is labelled post hoc. No threshold, family or
+statistic is changed.
